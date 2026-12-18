@@ -1,17 +1,17 @@
-# Prompt-Free Coverless Image Steganography with Diffusion Models (PFCIS)
+# Coverless image steganography without text prompts using diffusion models (PFCIS)
 
-Official reference implementation for the latent noise editing algorithms presented in *"Prompt-Free Coverless Image Steganography with Diffusion Models"*.
+Official reference implementation for the latent noise editing algorithms presented in *"Coverless image steganography without text prompts using diffusion models"*.
 
 ---
 
 ## 📖 Overview
 
-Existing diffusion-based steganography methods heavily rely on text prompts as keys or conditional guidance, which exposes the system to prompt guessing, semantic leakage, and cross-attention inversion errors. 
+Existing diffusion-based steganography methods rely on text prompts as keys or conditional guidance, which exposes the system to prompt guessing, high cover-secret visual similarity, and partial content exposure under mismatched keys.
 
-**PFCIS** introduces a **prompt-free** coverless image steganography framework. By abandoning conditional text guidance and directly manipulating the latent noise representations via symmetric keys, PFCIS achieves:
-- **Zero semantic leakage** from prompt text.
-- **Strict key-dependent security** with astronomical permutation search space ($>10^{1000}$).
-- **High image synthesis quality and naturalness** adhering to the unconditional prior distribution of pre-trained diffusion models.
+**PFCIS** introduces a **prompt-free** coverless image steganography framework. By abandoning conditional text guidance and directly manipulating latent noise representations via shared symmetric keys, PFCIS provides:
+- **Prompt-independent visual concealment** without manual prompt engineering.
+- **Deterministic reversible latent operators** (noise shuffling, stepwise noising, noise flipping, and dual-key shuffling) compatible with pre-trained diffusion backbones without fine-tuning.
+- **Reproducible research prototype**: this reference implementation uses PyTorch's deterministic `torch.Generator` (`manual_seed`) for reproducible latent editing rather than cryptographic encryption; security-critical deployments should replace the generator with a standard CSPRNG and unique per-image nonces.
 
 ---
 
@@ -78,9 +78,9 @@ dual_shuffled = editor.shuffle_tensor_dual_key(
 If you find this work useful in your research, please cite our paper:
 
 ```bibtex
-@article{chen2026promptfree,
-  title={Prompt-Free Coverless Image Steganography with Diffusion Models},
-  author={Chen, Weida and Kou, Zheng and Chen, Weizhao and Yang, Zhen and Yu, Hang},
+@article{chen2026coverless,
+  title={Coverless image steganography without text prompts using diffusion models},
+  author={Chen, Weida and Chen, Weizhe and Yan, Zhiguang and Yang, Hongyu and Kou, Zheng},
   journal={Scientific Reports},
   year={2026}
 }

@@ -1,6 +1,6 @@
 """
-PFCIS: Prompt-Free Coverless Image Steganography with Diffusion Models
-Core Latent Noise Editing Algorithms
+PFCIS: Coverless image steganography without text prompts using diffusion models
+Core Latent Noise Editing Algorithms (deterministic tensor-space reference implementation)
 """
 
 import torch
@@ -68,7 +68,7 @@ class NoiseEditor:
         alpha_cum: Optional[float] = None
     ) -> torch.Tensor:
         """
-        Stepwise forward noising to inject key-governed cryptographic noise.
+        Stepwise forward noising to inject deterministic key-seeded Gaussian noise.
         
         Args:
             x (torch.Tensor): Inverted latent noise tensor of shape (B, C, H, W).
